@@ -1,0 +1,45 @@
+1. What is node?
+1.1 node is a function
+1.2 drag and drop facility for all nodes
+1.3 Runs with Node.js in backend and vue.js in frontend
+
+2. Types of nodes?
+2.1 Trigger node (automation)
+2.2 Regular node (action node)
+2.3 Core node (Data, flow, condition)
+2.4 Code node
+2.5 Webhook node and Http node
+2.6 AI Nodes
+
+3. Trigger node
+3.1 Trigger manually node
+3.1.1 One workflow would have only one trigger node
+3.2 Schedule trigger node
+3.2.1 Schedule automate like cron job for monthly, weekly and daily
+3.3 On form submission node
+3.3.1 form submit node contains form title, descriptions and form elements
+3.4 On chat message node
+3.4.1 It uses for AI to chat
+3.4.2 Return the results in Json format.
+3.5 On App event node
+3.5.1 App/tools event trigger node like whatsapp, telegram, teams
+
+4. Regular node
+4.1 Regular node comes after trigger node
+4.2 Each node has unique config, example send message, create a document
+
+5. Webhook node vs Http node
+5.1 Webhook node is like payment gateway payment notification on GooglePay when user pay money from IRCTC or online payment app.
+5.1.1 It has three respond options, Immediately, When last node finishes and Using Respons to webhook node
+5.2 Http node is like Zomato app user orders the items.
+5.2.1 Http node is regular node
+
+6. Core, Data and Flow node
+6.1 Core node has three nodes: webhook, Http request and Code node
+6.2 Flow node has multiple options: Filter, If, loop over and merge node
+6.3 Data transformation node has multiple options: Code, Datetime, Edit fields, Remove duplicates and Split out node
+
+7. Expression Node
+7.1 Each node contains expression
+7.2 {{ }} used for dynamic variable representation
+7.3 It has schema, table, json as Input and output 

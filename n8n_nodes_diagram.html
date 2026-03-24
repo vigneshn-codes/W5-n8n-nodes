@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n8n Nodes — Complete Visual Reference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'SF Pro Display', system-ui, sans-serif;
+    background: #ffffff;
+    min-width: 1220px;
+    padding: 24px 20px 20px;
+    color: #1a1a2e;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .page-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+  }
+  .page-header h1 span { color: #0d7a55; }
+  .page-header p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+  .header-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .hbadge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ROW WRAPPER ── */
+  .row-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+    width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .row-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    padding: 4px 0;
+    min-width: 14px;
+    align-self: center;
+  }
+  .row-grid {
+    display: grid;
+    gap: 12px;
+    flex: 1;
+  }
+  .row-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .row-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .row-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .row-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .row-divider {
+    width: 1160px;
+    margin: 4px auto 16px;
+    border: none;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* ── CARD ── */
+  .card {
+    border-radius: 12px;
+    border: 1.5px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    background: #fff;
+    animation: fadeUp 0.6s ease both;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+  .card-header-left { display: flex; align-items: center; gap: 6px; }
+  .card-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .card-badge {
+    font-size: 8px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .card-body {
+    padding: 10px 12px 12px;
+  }
+  .use-case {
+    font-size: 10px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  /* ── NODES ROW ── */
+  .nodes-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 8px;
+    min-width: 64px;
+    text-align: center;
+    position: relative;
+  }
+  .node-emoji { font-size: 15px; line-height: 1.2; }
+  .node-label { font-size: 9px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+  .node-sub { font-size: 8px; color: #888; margin-top: 1px; line-height: 1.2; }
+
+  /* pulse glow on AI/brain nodes */
+  .node-pulse {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  /* ── NODES COLUMN (vertical sub-flow) ── */
+  .nodes-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+
+  /* ── DECISION BRANCHES ── */
+  .branch-wrap {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    align-items: flex-start;
+  }
+  .branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .pill {
+    font-size: 8px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-green  { background: #d1fae5; color: #065f46; }
+  .pill-red    { background: #fee2e2; color: #991b1b; }
+  .pill-blue   { background: #dbeafe; color: #1e40af; }
+  .pill-orange { background: #fef3c7; color: #92400e; }
+  .pill-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ── LOOP BOX ── */
+  .loop-box {
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-top: 6px;
+    position: relative;
+  }
+  .loop-title {
+    font-size: 8px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  /* ── ARROW (SVG inline) ── */
+  .arrow-svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* ── MARCHING ANTS KEYFRAMES ── */
+  @keyframes march-grn  { to { stroke-dashoffset: -18; } }
+  @keyframes march-pur  { to { stroke-dashoffset: -18; } }
+  @keyframes march-amb  { to { stroke-dashoffset: -18; } }
+  @keyframes march-red  { to { stroke-dashoffset: -18; } }
+  @keyframes march-blu  { to { stroke-dashoffset: -18; } }
+  @keyframes march-teal { to { stroke-dashoffset: -18; } }
+  @keyframes march-gray { to { stroke-dashoffset: -18; } }
+  @keyframes march-pink { to { stroke-dashoffset: -18; } }
+
+  /* ── CARD FADE-UP ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PULSE GLOW ── */
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 0 0 rgba(92,53,201,0.0); }
+    50%      { box-shadow: 0 0 8px 4px rgba(92,53,201,0.35); }
+  }
+
+  /* ── SUMMARY BAR ── */
+  .summary-bar {
+    width: 1160px;
+    margin: 12px auto 0;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    animation: fadeUp 0.6s 1.2s ease both;
+  }
+  .sum-item { display: flex; align-items: center; gap: 5px; }
+  .sum-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .sum-text { font-size: 9px; color: rgba(255,255,255,0.82); white-space: nowrap; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 9px;
+    color: #aaa;
+    margin-top: 12px;
+    width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeUp 0.6s 1.4s ease both;
+  }
+
+  /* ── ANIMATION DELAYS PER CARD ── */
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.12s; }
+  .card:nth-child(3)  { animation-delay: 0.19s; }
+  .card:nth-child(4)  { animation-delay: 0.26s; }
+  .card:nth-child(5)  { animation-delay: 0.33s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PAGE HEADER ══════════════ -->
+<div class="page-header">
+  <h1>🔄 <span>n8n</span> Nodes — Complete Visual Reference</h1>
+  <p>Node types · Triggers · Regular · Core · Data · Flow · Expressions · Webhook vs HTTP</p>
+  <div class="header-badges">
+    <span class="hbadge" style="background:#d1fae5;color:#065f46;">Vue.js Frontend</span>
+    <span class="hbadge" style="background:#dbeafe;color:#1e40af;">Node.js Backend</span>
+    <span class="hbadge" style="background:#ede9fe;color:#5b21b6;">6 Node Types</span>
+    <span class="hbadge" style="background:#fef3c7;color:#92400e;">5 Trigger Modes</span>
+    <span class="hbadge" style="background:#fee2e2;color:#991b1b;">CSS Animated</span>
+  </div>
+</div>
+
+<!-- ══════════════ ROW 1 — WHAT IS A NODE + NODE TYPES ══════════════ -->
+<div class="row-wrap">
+  <div class="row-label">Basics</div>
+  <div class="row-grid cols-2">
+
+    <!-- CARD 1: What is a Node -->
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-header" style="background:#0d7a55">
+        <div class="card-header-left">
+          <span>🧩</span>
+          <span class="card-title">What is a Node?</span>
+        </div>
+        <span class="card-badge">Foundation</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Building block of every n8n workflow — drag, connect, configure</div>
+        <div class="nodes-row">
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">📥</span>
+            <span class="node-label" style="color:#065f46">Input</span>
+            <span class="node-sub">JSON data</span>
+          </div>
+          <!-- arrow -->
+          <svg class="arrow-svg" width="28" height="16" viewBox="0 0 28 16">
+            <line x1="2" y1="8" x2="22" y2="8" stroke="#0d7a55" stroke-width="2"
+              stroke-dasharray="5 3"
+              style="animation: march-grn 0.9s linear infinite"/>
+            <polygon points="22,4 28,8 22,12" fill="#0d7a55"/>
+          </svg>
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">⚙️</span>
+            <span class="node-label" style="color:#065f46">Function</span>
+            <span class="node-sub">Logic / Action</span>
+          </div>
+          <!-- arrow -->
+          <svg class="arrow-svg" width="28" height="16" viewBox="0 0 28 16">
+            <line x1="2" y1="8" x2="22" y2="8" stroke="#0d7a55" stroke-width="2"
+              stroke-dasharray="5 3"
+              style="animation: march-grn 0.9s linear infinite"/>
+            <polygon points="22,4 28,8 22,12" fill="#0d7a55"/>
+          </svg>
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">📤</span>
+            <span class="node-label" style="color:#065f46">Output</span>
+            <span class="node-sub">Transformed</span>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          <div class="node" style="background:#ecfdf5;min-width:80px">
+            <span class="node-emoji">🖱️</span>
+            <span class="node-label" style="color:#065f46">Drag & Drop</span>
+            <span class="node-sub">Visual canvas</span>
+          </div>
+          <div class="node" style="background:#ecfdf5;min-width:80px">
+            <span class="node-emoji">🔗</span>
+            <span class="node-label" style="color:#065f46">Connect</span>
+            <span class="node-sub">Draw links</span>
+          </div>
+          <div class="node" style="background:#ecfdf5;min-width:80px">
+            <span class="node-emoji">⚙️</span>
+            <span class="node-label" style="color:#065f46">Configure</span>
+            <span class="node-sub">Settings panel</span>
+          </div>
+        </div>
+        <div style="margin-top:8px;padding:5px 8px;background:#f0fdf4;border-radius:6px;border:1px solid #bbf7d0">
+          <div style="font-size:9px;color:#065f46;font-weight:700;">Tech Stack</div>
+          <div style="display:flex;gap:6px;margin-top:3px">
+            <span class="pill pill-blue">Vue.js Frontend</span>
+            <span class="pill pill-green">Node.js Backend</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Types of Nodes -->
+    <div class="card" style="animation-delay:0.12s">
+      <div class="card-header" style="background:#5c35c9">
+        <div class="card-header-left">
+          <span>🗂️</span>
+          <span class="card-title">6 Types of Nodes</span>
+        </div>
+        <span class="card-badge">Taxonomy</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Every node belongs to one of six categories — each with a distinct role</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;align-items:center;gap:6px;padding:4px 6px;background:#ede9fe;border-radius:6px">
+            <span style="font-size:12px">🟢</span>
+            <span style="font-size:9px;font-weight:700;color:#3730a3;min-width:80px">Trigger Node</span>
+            <span style="font-size:8px;color:#888">Starts workflow</span>
+          </div>
+          <!-- arrow down -->
+          <div style="display:flex;align-items:center;padding-left:8px">
+            <svg width="16" height="14" viewBox="0 0 16 14">
+              <line x1="8" y1="0" x2="8" y2="10" stroke="#5c35c9" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-pur 1.0s linear infinite"/>
+              <polygon points="4,10 12,10 8,14" fill="#5c35c9"/>
+            </svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding:4px 6px;background:#ede9fe;border-radius:6px">
+            <span style="font-size:12px">🔵</span>
+            <span style="font-size:9px;font-weight:700;color:#3730a3;min-width:80px">Regular Node</span>
+            <span style="font-size:8px;color:#888">Action performer</span>
+          </div>
+          <div style="display:flex;align-items:center;padding-left:8px">
+            <svg width="16" height="14" viewBox="0 0 16 14">
+              <line x1="8" y1="0" x2="8" y2="10" stroke="#5c35c9" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-pur 1.1s linear infinite"/>
+              <polygon points="4,10 12,10 8,14" fill="#5c35c9"/>
+            </svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding:4px 6px;background:#ede9fe;border-radius:6px">
+            <span style="font-size:12px">🟠</span>
+            <span style="font-size:9px;font-weight:700;color:#3730a3;min-width:80px">Core Node</span>
+            <span style="font-size:8px;color:#888">Data, flow, logic</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:2px">
+            <div style="display:flex;align-items:center;gap:6px;padding:3px 6px;background:#f5f3ff;border-radius:6px;flex:1">
+              <span style="font-size:10px">🟣</span>
+              <span style="font-size:8px;font-weight:700;color:#5b21b6">Code Node</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;padding:3px 6px;background:#f5f3ff;border-radius:6px;flex:1">
+              <span style="font-size:10px">🔴</span>
+              <span style="font-size:8px;font-weight:700;color:#5b21b6">Webhook</span>
+            </div>
+            <div class="node-pulse" style="display:flex;align-items:center;gap:6px;padding:3px 6px;background:#f5f3ff;border-radius:6px;flex:1">
+              <span style="font-size:10px">🤖</span>
+              <span style="font-size:8px;font-weight:700;color:#5b21b6">AI Nodes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<hr class="row-divider">
+
+<!-- ══════════════ ROW 2 — TRIGGER NODES (5 types) ══════════════ -->
+<div class="row-wrap">
+  <div class="row-label">Triggers</div>
+  <div class="row-grid cols-5">
+
+    <!-- CARD 3: Manual Trigger -->
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-header" style="background:#0d7a55">
+        <div class="card-header-left">
+          <span>▶️</span>
+          <span class="card-title">Manual Trigger</span>
+        </div>
+        <span class="card-badge">3.1</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Click to run — for testing & one-off tasks</div>
+        <div class="nodes-row">
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">🖱️</span>
+            <span class="node-label" style="color:#065f46">Click</span>
+            <span class="node-sub">Execute btn</span>
+          </div>
+          <svg class="arrow-svg" width="22" height="14" viewBox="0 0 22 14">
+            <line x1="2" y1="7" x2="16" y2="7" stroke="#0d7a55" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-grn 0.9s linear infinite"/>
+            <polygon points="16,4 22,7 16,10" fill="#0d7a55"/>
+          </svg>
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">🚀</span>
+            <span class="node-label" style="color:#065f46">Run</span>
+            <span class="node-sub">Flow starts</span>
+          </div>
+        </div>
+        <div style="margin-top:7px;padding:5px;background:#f0fdf4;border-radius:6px;border:1px dashed #86efac">
+          <div style="font-size:8px;color:#065f46;font-weight:700;text-align:center">⚠️ 1 trigger per workflow</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Schedule Trigger -->
+    <div class="card" style="animation-delay:0.12s">
+      <div class="card-header" style="background:#5c35c9">
+        <div class="card-header-left">
+          <span>🕐</span>
+          <span class="card-title">Schedule Trigger</span>
+        </div>
+        <span class="card-badge">3.2</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Cron-style — daily, weekly, monthly</div>
+        <div class="nodes-col">
+          <div style="display:flex;align-items:center;gap:4px">
+            <div class="node" style="background:#ede9fe;min-width:50px">
+              <span class="node-emoji">📅</span>
+              <span class="node-label" style="color:#4c1d95">Daily</span>
+            </div>
+            <svg class="arrow-svg" width="20" height="12" viewBox="0 0 20 12">
+              <line x1="1" y1="6" x2="14" y2="6" stroke="#5c35c9" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-pur 1.0s linear infinite"/>
+              <polygon points="14,3 20,6 14,9" fill="#5c35c9"/>
+            </svg>
+            <div class="node" style="background:#ede9fe;min-width:50px">
+              <span class="node-emoji">🔄</span>
+              <span class="node-label" style="color:#4c1d95">Weekly</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;margin-top:3px">
+            <div class="node" style="background:#ede9fe;min-width:50px">
+              <span class="node-emoji">🗓️</span>
+              <span class="node-label" style="color:#4c1d95">Monthly</span>
+            </div>
+            <svg class="arrow-svg" width="20" height="12" viewBox="0 0 20 12">
+              <line x1="1" y1="6" x2="14" y2="6" stroke="#5c35c9" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-pur 1.3s linear infinite"/>
+              <polygon points="14,3 20,6 14,9" fill="#5c35c9"/>
+            </svg>
+            <div class="node" style="background:#ede9fe;min-width:50px">
+              <span class="node-emoji">⚡</span>
+              <span class="node-label" style="color:#4c1d95">Custom</span>
+              <span class="node-sub">Cron expr</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:6px;padding:4px 6px;background:#f5f3ff;border-radius:5px">
+          <div style="font-size:8px;color:#5b21b6;font-weight:600;font-family:monospace">0 9 * * 1-5</div>
+          <div style="font-size:7px;color:#888">Weekdays at 9am</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Form Submission -->
+    <div class="card" style="animation-delay:0.19s">
+      <div class="card-header" style="background:#b06000">
+        <div class="card-header-left">
+          <span>📋</span>
+          <span class="card-title">Form Submission</span>
+        </div>
+        <span class="card-badge">3.3</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Hosted web form triggers workflow on submit</div>
+        <div style="padding:6px 8px;background:#fef3c7;border-radius:8px;border:1px solid #fcd34d">
+          <div style="font-size:8px;font-weight:700;color:#92400e;margin-bottom:4px">📋 Form Elements</div>
+          <div class="nodes-col" style="gap:3px">
+            <div style="font-size:8px;padding:2px 5px;background:#fff7ed;border-radius:4px;color:#78350f">📌 Form Title</div>
+            <svg width="14" height="10" viewBox="0 0 14 10">
+              <line x1="7" y1="0" x2="7" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="3 2"
+                style="animation: march-amb 1.0s linear infinite"/>
+              <polygon points="4,6 10,6 7,10" fill="#b06000"/>
+            </svg>
+            <div style="font-size:8px;padding:2px 5px;background:#fff7ed;border-radius:4px;color:#78350f">📝 Description</div>
+            <svg width="14" height="10" viewBox="0 0 14 10">
+              <line x1="7" y1="0" x2="7" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="3 2"
+                style="animation: march-amb 1.1s linear infinite"/>
+              <polygon points="4,6 10,6 7,10" fill="#b06000"/>
+            </svg>
+            <div style="font-size:8px;padding:2px 5px;background:#fff7ed;border-radius:4px;color:#78350f">🔤 Input Fields</div>
+            <svg width="14" height="10" viewBox="0 0 14 10">
+              <line x1="7" y1="0" x2="7" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="3 2"
+                style="animation: march-amb 0.9s linear infinite"/>
+              <polygon points="4,6 10,6 7,10" fill="#b06000"/>
+            </svg>
+            <div style="font-size:8px;padding:2px 5px;background:#fbbf24;border-radius:4px;color:#fff;font-weight:700;text-align:center">Submit →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Chat Message -->
+    <div class="card" style="animation-delay:0.26s">
+      <div class="card-header" style="background:#c0392b">
+        <div class="card-header-left">
+          <span>💬</span>
+          <span class="card-title">On Chat Message</span>
+        </div>
+        <span class="card-badge">3.4</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">AI chat interface — triggers on user message</div>
+        <div class="nodes-row">
+          <div class="node node-pulse" style="background:#fee2e2">
+            <span class="node-emoji">💬</span>
+            <span class="node-label" style="color:#991b1b">Chat In</span>
+            <span class="node-sub">User msg</span>
+          </div>
+          <svg class="arrow-svg" width="22" height="14" viewBox="0 0 22 14">
+            <line x1="2" y1="7" x2="16" y2="7" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-red 1.0s linear infinite"/>
+            <polygon points="16,4 22,7 16,10" fill="#c0392b"/>
+          </svg>
+          <div class="node node-pulse" style="background:#fee2e2">
+            <span class="node-emoji">🤖</span>
+            <span class="node-label" style="color:#991b1b">AI Agent</span>
+            <span class="node-sub">Process</span>
+          </div>
+        </div>
+        <div style="margin-top:6px;padding:5px;background:#fff5f5;border-radius:6px;border:1px solid #fecaca">
+          <div style="font-size:8px;font-weight:700;color:#991b1b">📤 JSON Output</div>
+          <div style="font-size:8px;color:#888;margin-top:2px;font-family:monospace">{ chatInput, sessionId }</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 7: App Event -->
+    <div class="card" style="animation-delay:0.33s">
+      <div class="card-header" style="background:#1a6db5">
+        <div class="card-header-left">
+          <span>📱</span>
+          <span class="card-title">On App Event</span>
+        </div>
+        <span class="card-badge">3.5</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">External app events trigger the workflow</div>
+        <div class="nodes-col" style="gap:3px">
+          <div style="display:flex;gap:3px">
+            <div class="node" style="background:#dbeafe;min-width:46px">
+              <span class="node-emoji">💚</span>
+              <span class="node-label" style="color:#1e40af">WhatsApp</span>
+            </div>
+            <div class="node" style="background:#dbeafe;min-width:46px">
+              <span class="node-emoji">✈️</span>
+              <span class="node-label" style="color:#1e40af">Telegram</span>
+            </div>
+            <div class="node" style="background:#dbeafe;min-width:46px">
+              <span class="node-emoji">💼</span>
+              <span class="node-label" style="color:#1e40af">Teams</span>
+            </div>
+          </div>
+          <!-- arrows converge -->
+          <div style="display:flex;gap:3px;padding-left:12px">
+            <svg width="134" height="14" viewBox="0 0 134 14">
+              <line x1="23" y1="2" x2="67" y2="12" stroke="#1a6db5" stroke-width="1.2" stroke-dasharray="4 2"
+                style="animation: march-blu 1.0s linear infinite"/>
+              <line x1="67" y1="2" x2="67" y2="12" stroke="#1a6db5" stroke-width="1.2" stroke-dasharray="4 2"
+                style="animation: march-blu 1.1s linear infinite"/>
+              <line x1="111" y1="2" x2="67" y2="12" stroke="#1a6db5" stroke-width="1.2" stroke-dasharray="4 2"
+                style="animation: march-blu 0.9s linear infinite"/>
+              <polygon points="63,9 71,9 67,14" fill="#1a6db5"/>
+            </svg>
+          </div>
+          <div style="display:flex;justify-content:center">
+            <div class="node" style="background:#bfdbfe;min-width:80px">
+              <span class="node-emoji">⚡</span>
+              <span class="node-label" style="color:#1e40af">Workflow Start</span>
+              <span class="node-sub">Event payload</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<hr class="row-divider">
+
+<!-- ══════════════ ROW 3 — REGULAR NODE + WEBHOOK vs HTTP ══════════════ -->
+<div class="row-wrap">
+  <div class="row-label">Action</div>
+  <div class="row-grid cols-3">
+
+    <!-- CARD 8: Regular Node -->
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-header" style="background:#0a7b7b">
+        <div class="card-header-left">
+          <span>🔵</span>
+          <span class="card-title">Regular / Action Node</span>
+        </div>
+        <span class="card-badge">Section 4</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Always after trigger — performs the actual work</div>
+        <div class="nodes-row" style="margin-bottom:8px">
+          <div class="node" style="background:#ccfbf1">
+            <span class="node-emoji">⚡</span>
+            <span class="node-label" style="color:#0f766e">Trigger</span>
+          </div>
+          <svg class="arrow-svg" width="26" height="14" viewBox="0 0 26 14">
+            <line x1="2" y1="7" x2="20" y2="7" stroke="#0a7b7b" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-teal 0.9s linear infinite"/>
+            <polygon points="20,4 26,7 20,10" fill="#0a7b7b"/>
+          </svg>
+          <div class="node" style="background:#ccfbf1">
+            <span class="node-emoji">📧</span>
+            <span class="node-label" style="color:#0f766e">Send Email</span>
+          </div>
+          <svg class="arrow-svg" width="26" height="14" viewBox="0 0 26 14">
+            <line x1="2" y1="7" x2="20" y2="7" stroke="#0a7b7b" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-teal 1.1s linear infinite"/>
+            <polygon points="20,4 26,7 20,10" fill="#0a7b7b"/>
+          </svg>
+          <div class="node" style="background:#ccfbf1">
+            <span class="node-emoji">📄</span>
+            <span class="node-label" style="color:#0f766e">Create Doc</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span class="pill pill-blue">Slack Message</span>
+          <span class="pill pill-green">Google Sheet Row</span>
+          <span class="pill pill-orange">Notion Page</span>
+          <span class="pill pill-purple">Salesforce Update</span>
+        </div>
+        <div style="margin-top:6px;padding:4px 7px;background:#f0fdfa;border-radius:5px;font-size:8px;color:#0f766e;font-weight:600">
+          ✅ Each node has unique config — Resource → Operation model
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 9: Webhook Node -->
+    <div class="card" style="animation-delay:0.12s">
+      <div class="card-header" style="background:#c0392b">
+        <div class="card-header-left">
+          <span>🌐</span>
+          <span class="card-title">Webhook Node</span>
+        </div>
+        <span class="card-badge">Passive · 5.1</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Passive listener — like payment notification on Google Pay</div>
+        <div class="nodes-row" style="margin-bottom:6px">
+          <div class="node" style="background:#fee2e2">
+            <span class="node-emoji">💳</span>
+            <span class="node-label" style="color:#991b1b">Ext. Service</span>
+            <span class="node-sub">Stripe/GitHub</span>
+          </div>
+          <svg class="arrow-svg" width="26" height="14" viewBox="0 0 26 14">
+            <line x1="2" y1="7" x2="20" y2="7" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3"
+              style="animation: march-red 0.9s linear infinite"/>
+            <polygon points="20,4 26,7 20,10" fill="#c0392b"/>
+          </svg>
+          <div class="node" style="background:#fee2e2">
+            <span class="node-emoji">📡</span>
+            <span class="node-label" style="color:#991b1b">Webhook</span>
+            <span class="node-sub">Receives POST</span>
+          </div>
+        </div>
+        <!-- 3 respond modes -->
+        <div style="font-size:8px;font-weight:700;color:#991b1b;margin-bottom:3px">3 Respond Modes:</div>
+        <div class="nodes-col" style="gap:3px">
+          <div style="display:flex;align-items:center;gap:4px">
+            <span class="pill pill-green">① Immediately</span>
+            <span style="font-size:7px;color:#888">200 OK right away</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px">
+            <span class="pill pill-orange">② Last Node</span>
+            <span style="font-size:7px;color:#888">Wait for workflow end</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px">
+            <span class="pill pill-blue">③ Respond Node</span>
+            <span style="font-size:7px;color:#888">Custom response body</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 10: HTTP Request Node -->
+    <div class="card" style="animation-delay:0.19s">
+      <div class="card-header" style="background:#1a6db5">
+        <div class="card-header-left">
+          <span>🔗</span>
+          <span class="card-title">HTTP Request Node</span>
+        </div>
+        <span class="card-badge">Active · 5.2</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Active caller — like Zomato app calling restaurant API</div>
+        <div class="nodes-row" style="margin-bottom:6px">
+          <div class="node" style="background:#dbeafe">
+            <span class="node-emoji">🔄</span>
+            <span class="node-label" style="color:#1e40af">n8n Flow</span>
+          </div>
+          <svg class="arrow-svg" width="26" height="14" viewBox="0 0 26 14">
+            <line x1="2" y1="7" x2="20" y2="7" stroke="#1a6db5" stroke-width="2" stroke-dasharray="5 3"
+              style="animation: march-blu 1.0s linear infinite"/>
+            <polygon points="20,4 26,7 20,10" fill="#1a6db5"/>
+          </svg>
+          <div class="node" style="background:#dbeafe">
+            <span class="node-emoji">🌍</span>
+            <span class="node-label" style="color:#1e40af">Ext. API</span>
+            <span class="node-sub">GET/POST</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:5px">
+          <span class="pill pill-green">GET</span>
+          <span class="pill pill-blue">POST</span>
+          <span class="pill pill-orange">PUT</span>
+          <span class="pill pill-red">DELETE</span>
+          <span class="pill pill-purple">PATCH</span>
+        </div>
+        <div style="padding:4px 7px;background:#eff6ff;border-radius:5px;border:1px solid #bfdbfe">
+          <div style="font-size:8px;color:#1e40af;font-weight:600">🔑 Auth: API Key · OAuth2 · Bearer</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<hr class="row-divider">
+
+<!-- ══════════════ ROW 4 — CORE / FLOW / DATA NODES ══════════════ -->
+<div class="row-wrap">
+  <div class="row-label">Core</div>
+  <div class="row-grid cols-3">
+
+    <!-- CARD 11: Core Nodes -->
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-header" style="background:#0d7a55">
+        <div class="card-header-left">
+          <span>⚙️</span>
+          <span class="card-title">Core Nodes</span>
+        </div>
+        <span class="card-badge">Section 6.1</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Essential infrastructure — every workflow builder uses these</div>
+        <div class="nodes-row">
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">📡</span>
+            <span class="node-label" style="color:#065f46">Webhook</span>
+            <span class="node-sub">Receive HTTP</span>
+          </div>
+          <svg class="arrow-svg" width="22" height="14" viewBox="0 0 22 14">
+            <line x1="2" y1="7" x2="16" y2="7" stroke="#0d7a55" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-grn 0.9s linear infinite"/>
+            <polygon points="16,4 22,7 16,10" fill="#0d7a55"/>
+          </svg>
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">🔗</span>
+            <span class="node-label" style="color:#065f46">HTTP Req</span>
+            <span class="node-sub">Call APIs</span>
+          </div>
+          <svg class="arrow-svg" width="22" height="14" viewBox="0 0 22 14">
+            <line x1="2" y1="7" x2="16" y2="7" stroke="#0d7a55" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-grn 1.1s linear infinite"/>
+            <polygon points="16,4 22,7 16,10" fill="#0d7a55"/>
+          </svg>
+          <div class="node" style="background:#d1fae5">
+            <span class="node-emoji">💻</span>
+            <span class="node-label" style="color:#065f46">Code Node</span>
+            <span class="node-sub">JS / Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 12: Flow Nodes -->
+    <div class="card" style="animation-delay:0.12s">
+      <div class="card-header" style="background:#5c35c9">
+        <div class="card-header-left">
+          <span>🔀</span>
+          <span class="card-title">Flow Control Nodes</span>
+        </div>
+        <span class="card-badge">Section 6.2</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Controls execution path — branch, loop, merge data</div>
+        <!-- IF node with branch -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div class="node" style="background:#ede9fe;min-width:80px">
+            <span class="node-emoji">🔀</span>
+            <span class="node-label" style="color:#4c1d95">IF Node</span>
+            <span class="node-sub">Condition check</span>
+          </div>
+          <div class="branch-wrap">
+            <div class="branch">
+              <svg width="14" height="16" viewBox="0 0 14 16">
+                <line x1="7" y1="0" x2="7" y2="12" stroke="#065f46" stroke-width="1.5" stroke-dasharray="3 2"
+                  style="animation: march-grn 0.9s linear infinite"/>
+                <polygon points="3,12 11,12 7,16" fill="#065f46"/>
+              </svg>
+              <span class="pill pill-green">✓ TRUE</span>
+              <div class="node" style="background:#d1fae5;min-width:50px;margin-top:2px">
+                <span class="node-emoji">✅</span>
+                <span class="node-label" style="color:#065f46">Action A</span>
+              </div>
+            </div>
+            <div class="branch">
+              <svg width="14" height="16" viewBox="0 0 14 16">
+                <line x1="7" y1="0" x2="7" y2="12" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="3 2"
+                  style="animation: march-red 1.0s linear infinite"/>
+                <polygon points="3,12 11,12 7,16" fill="#991b1b"/>
+              </svg>
+              <span class="pill pill-red">✗ FALSE</span>
+              <div class="node" style="background:#fee2e2;min-width:50px;margin-top:2px">
+                <span class="node-emoji">🔁</span>
+                <span class="node-label" style="color:#991b1b">Action B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:6px">
+          <span class="pill pill-purple">🔍 Filter</span>
+          <span class="pill pill-blue">🔁 Loop</span>
+          <span class="pill pill-orange">🔗 Merge</span>
+          <span class="pill pill-green">⏳ Wait</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 13: Data Transformation Nodes -->
+    <div class="card" style="animation-delay:0.19s">
+      <div class="card-header" style="background:#b06000">
+        <div class="card-header-left">
+          <span>🔄</span>
+          <span class="card-title">Data Transform Nodes</span>
+        </div>
+        <span class="card-badge">Section 6.3</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Reshape, clean & transform data flowing through workflow</div>
+        <div class="nodes-row" style="flex-wrap:wrap;gap:4px">
+          <div class="node" style="background:#fef3c7">
+            <span class="node-emoji">💻</span>
+            <span class="node-label" style="color:#78350f">Code</span>
+            <span class="node-sub">JS / Python</span>
+          </div>
+          <svg class="arrow-svg" width="18" height="12" viewBox="0 0 18 12">
+            <line x1="1" y1="6" x2="12" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-amb 1.0s linear infinite"/>
+            <polygon points="12,3 18,6 12,9" fill="#b06000"/>
+          </svg>
+          <div class="node" style="background:#fef3c7">
+            <span class="node-emoji">📅</span>
+            <span class="node-label" style="color:#78350f">Datetime</span>
+            <span class="node-sub">Parse dates</span>
+          </div>
+          <svg class="arrow-svg" width="18" height="12" viewBox="0 0 18 12">
+            <line x1="1" y1="6" x2="12" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-amb 1.3s linear infinite"/>
+            <polygon points="12,3 18,6 12,9" fill="#b06000"/>
+          </svg>
+          <div class="node" style="background:#fef3c7">
+            <span class="node-emoji">✏️</span>
+            <span class="node-label" style="color:#78350f">Edit Fields</span>
+            <span class="node-sub">Rename/add</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:5px">
+          <div class="node" style="background:#fef3c7">
+            <span class="node-emoji">🧹</span>
+            <span class="node-label" style="color:#78350f">Remove Dups</span>
+            <span class="node-sub">Deduplicate</span>
+          </div>
+          <svg class="arrow-svg" width="18" height="12" viewBox="0 0 18 12">
+            <line x1="1" y1="6" x2="12" y2="6" stroke="#b06000" stroke-width="1.5" stroke-dasharray="4 2"
+              style="animation: march-amb 0.9s linear infinite"/>
+            <polygon points="12,3 18,6 12,9" fill="#b06000"/>
+          </svg>
+          <div class="node" style="background:#fef3c7">
+            <span class="node-emoji">✂️</span>
+            <span class="node-label" style="color:#78350f">Split Out</span>
+            <span class="node-sub">Array→items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<hr class="row-divider">
+
+<!-- ══════════════ ROW 5 — EXPRESSION NODE ══════════════ -->
+<div class="row-wrap">
+  <div class="row-label">Expr</div>
+  <div class="row-grid cols-3">
+
+    <!-- CARD 14: Expression Syntax -->
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-header" style="background:#c0392b">
+        <div class="card-header-left">
+          <span>🧮</span>
+          <span class="card-title">Expression — {{ }}</span>
+        </div>
+        <span class="card-badge">Section 7</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Dynamic variables — available in every field of every node</div>
+        <div class="nodes-row" style="margin-bottom:8px">
+          <div class="node" style="background:#fee2e2">
+            <span class="node-emoji">📝</span>
+            <span class="node-label" style="color:#991b1b">Static</span>
+            <span class="node-sub">Hello World</span>
+          </div>
+          <svg class="arrow-svg" width="26" height="14" viewBox="0 0 26 14">
+            <line x1="2" y1="7" x2="20" y2="7" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3"
+              style="animation: march-red 0.9s linear infinite"/>
+            <polygon points="20,4 26,7 20,10" fill="#c0392b"/>
+          </svg>
+          <div class="node" style="background:#fee2e2">
+            <span class="node-emoji">⚡</span>
+            <span class="node-label" style="color:#991b1b">Dynamic</span>
+            <span class="node-sub">{"{{"}} name {"}}"}</span>
+          </div>
+        </div>
+        <div style="padding:6px 8px;background:#fff5f5;border-radius:6px;border:1px solid #fecaca">
+          <div style="font-size:8px;font-weight:700;color:#991b1b;margin-bottom:3px">💡 Syntax Examples</div>
+          <div class="nodes-col" style="gap:2px">
+            <div style="font-size:8px;font-family:monospace;color:#7f1d1d;background:#fef2f2;padding:2px 5px;border-radius:3px">{{ $json.email }}</div>
+            <div style="font-size:8px;font-family:monospace;color:#7f1d1d;background:#fef2f2;padding:2px 5px;border-radius:3px">{{ $now.toISO() }}</div>
+            <div style="font-size:8px;font-family:monospace;color:#7f1d1d;background:#fef2f2;padding:2px 5px;border-radius:3px">{{ $json.price * 1.18 }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 15: Input/Output Views -->
+    <div class="card" style="animation-delay:0.12s">
+      <div class="card-header" style="background:#1a6db5">
+        <div class="card-header-left">
+          <span>👁️</span>
+          <span class="card-title">Data Views</span>
+        </div>
+        <span class="card-badge">Section 7.3</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Schema · Table · JSON — three ways to inspect data</div>
+        <div class="nodes-col" style="gap:5px">
+          <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;background:#dbeafe;border-radius:7px">
+            <span style="font-size:14px">🗂️</span>
+            <div>
+              <div style="font-size:9px;font-weight:700;color:#1e40af">Schema View</div>
+              <div style="font-size:8px;color:#888">Field names & types tree</div>
+            </div>
+          </div>
+          <svg width="16" height="10" viewBox="0 0 16 10" style="align-self:center">
+            <line x1="8" y1="0" x2="8" y2="6" stroke="#1a6db5" stroke-width="1.5" stroke-dasharray="3 2"
+              style="animation: march-blu 1.0s linear infinite"/>
+            <polygon points="4,6 12,6 8,10" fill="#1a6db5"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;background:#dbeafe;border-radius:7px">
+            <span style="font-size:14px">📊</span>
+            <div>
+              <div style="font-size:9px;font-weight:700;color:#1e40af">Table View</div>
+              <div style="font-size:8px;color:#888">Spreadsheet grid layout</div>
+            </div>
+          </div>
+          <svg width="16" height="10" viewBox="0 0 16 10" style="align-self:center">
+            <line x1="8" y1="0" x2="8" y2="6" stroke="#1a6db5" stroke-width="1.5" stroke-dasharray="3 2"
+              style="animation: march-blu 1.1s linear infinite"/>
+            <polygon points="4,6 12,6 8,10" fill="#1a6db5"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:6px;padding:5px 7px;background:#dbeafe;border-radius:7px">
+            <span style="font-size:14px">{}</span>
+            <div>
+              <div style="font-size:9px;font-weight:700;color:#1e40af">JSON View</div>
+              <div style="font-size:8px;color:#888">Raw structure for expressions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 16: Expression Advanced -->
+    <div class="card" style="animation-delay:0.19s">
+      <div class="card-header" style="background:#0a7b7b">
+        <div class="card-header-left">
+          <span>🔮</span>
+          <span class="card-title">Built-in Variables</span>
+        </div>
+        <span class="card-badge">Expressions</span>
+      </div>
+      <div class="card-body">
+        <div class="use-case">Access workflow context, execution data and helpers</div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <div class="node" style="background:#ccfbf1;min-width:70px">
+              <span class="node-emoji">📦</span>
+              <span class="node-label" style="color:#065f46">$json</span>
+              <span class="node-sub">Item data</span>
+            </div>
+            <svg class="arrow-svg" width="20" height="12" viewBox="0 0 20 12">
+              <line x1="1" y1="6" x2="14" y2="6" stroke="#0a7b7b" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-teal 0.9s linear infinite"/>
+              <polygon points="14,3 20,6 14,9" fill="#0a7b7b"/>
+            </svg>
+            <div class="node" style="background:#ccfbf1;min-width:70px">
+              <span class="node-emoji">🕐</span>
+              <span class="node-label" style="color:#065f46">$now</span>
+              <span class="node-sub">Timestamp</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px">
+            <div class="node" style="background:#ccfbf1;min-width:70px">
+              <span class="node-emoji">🔗</span>
+              <span class="node-label" style="color:#065f46">$node</span>
+              <span class="node-sub">Other nodes</span>
+            </div>
+            <svg class="arrow-svg" width="20" height="12" viewBox="0 0 20 12">
+              <line x1="1" y1="6" x2="14" y2="6" stroke="#0a7b7b" stroke-width="1.5" stroke-dasharray="4 2"
+                style="animation: march-teal 1.3s linear infinite"/>
+              <polygon points="14,3 20,6 14,9" fill="#0a7b7b"/>
+            </svg>
+            <div class="node" style="background:#ccfbf1;min-width:70px">
+              <span class="node-emoji">🆔</span>
+              <span class="node-label" style="color:#065f46">$execution</span>
+              <span class="node-sub">Run ID</span>
+            </div>
+          </div>
+          <div style="margin-top:4px;padding:4px 6px;background:#f0fdfa;border-radius:5px;border:1px solid #99f6e4">
+            <div style="font-size:8px;font-family:monospace;color:#0f766e">{{ $json.age >= 18 ? "Adult" : "Minor" }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ SUMMARY BAR ══════════════ -->
+<div class="summary-bar">
+  <div class="sum-item"><div class="sum-dot" style="background:#0d7a55"></div><span class="sum-text">Node = Function · Drag &amp; Drop Canvas</span></div>
+  <div class="sum-item"><div class="sum-dot" style="background:#5c35c9"></div><span class="sum-text">6 Types: Trigger · Regular · Core · Code · Webhook · AI</span></div>
+  <div class="sum-item"><div class="sum-dot" style="background:#b06000"></div><span class="sum-text">5 Triggers: Manual · Schedule · Form · Chat · App Event</span></div>
+  <div class="sum-item"><div class="sum-dot" style="background:#c0392b"></div><span class="sum-text">Webhook = Passive Listener · HTTP = Active Caller</span></div>
+  <div class="sum-item"><div class="sum-dot" style="background:#1a6db5"></div><span class="sum-text">Flow: IF · Filter · Loop · Merge · Data Transform</span></div>
+  <div class="sum-item"><div class="sum-dot" style="background:#0a7b7b"></div><span class="sum-text">Expressions: {{ }} · Schema · Table · JSON Views</span></div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="footer">
+  n8n · Vue.js · Node.js · Trigger Nodes · Regular Nodes · Webhook · HTTP Request · Expressions · Flow Control · Data Transformation · AI Nodes
+</div>
+
+</body>
+</html>
